@@ -37,4 +37,4 @@ workshop/
 
 **Pasang Dorje Gurung**
 - GitHub: [@Healergrg](https://github.com/Healergrg)
-- LinkedIn: [pasang-dorje-gurung](https://linkedin.com/in/pasang-dorje-gurung-222213280)
+- LinkedIn: [pasang-dorje-gurung](https://linkedin.com/in/pasang-dorje-gurung)
