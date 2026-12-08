@@ -1,36 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
+ 
 
-<!-- head  -->
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gurung Academy</title>
-  <link rel="stylesheet" type="text/css" href="style.css">
-</head>
-
-
-<!-- body/header/nav/ <main>section/article/</main> /aside/ footer-->
-<body>
-  <header>
-    <img src= "images/logo.png" alt="Gurung Academy Logo">
-    <div>
-      <h1>Gurung Academy</h1>
-    <p>Learn anything, From anywhere</p>
-    </div>
-  </header>
-
-  <nav>
-    <ul>
-      <li><a href="#courses">Courses</a></li>
-      <li><a href="#tutorials">Tutorials</a></li>
-      <li><a href="#resources">Resources</a></li>
-      <li><a href="#media">Media</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-  </nav>
-
-  <div class="container">
+ <div class="container">
 
   <main>
     <section id="courses">
@@ -38,34 +8,49 @@
       <p>Pick a course and start learning at your own pace.</p>
 
       <div class="card-group">
-<!-- this card is for html -->
-
-        <article class="card">
-          <img src="images/html.jpg" alt="HTML Code on a laptop screen">
-          <h3>HTML Basics</h3>
-          <p>Learn how to build the structure of a web page.</p>
-          <a href="#tutorials">Start learning</a>
-        </article>
-
-
-<!-- this card is for css -->
-         <article class="card">
-          <img src="images/css.jpg" alt="CSS Styling">
-          <h3>CSS styling</h3>
-          <p>Make your pages beautiful with colours.</p>
-          <a href="#tutorials">Start learning</a>
-        </article>
-
-
-<!-- this card is for python -->
-         <article class="card">
-          <img src="images/python.jpg" alt="Python Programming">
-          <h3>Python Programming</h3>
-          <p>Write your first programs with an easy language.</p>
-          <a href="#tutorials">Start learning</a>
-        </article>
+        <?php 
+        foreach ($featuredCourses as $course):?>
+        <!-- This one card design is repeated for each course -->
+          <article class="card">
+          <img src="<?=$course["image"]?>" alt="<?=$course["alt"]?>">
+          <h3><?=$course["title"]?></h3>
+          <p><?= $course["description"] ?></p>
+          <span><?=$course["category"]["Level"]?> . <?=$course["category"]["Length"]?></span>
+          <a href="<?= $course["link"]?>" target="_blank">Start learning</a>
+          </article>
+        <?php endforeach; ?>
       </div>
     </section>
+
+
+
+<!-- Beginner Courses Section -->
+<section id ="beginner">
+  <h2>Beginner Courses</h2>
+  <div class="card-group">
+    <?php foreach($beginnerCourses as $course): ?>
+    <article class="card">
+      <img src="<?= $course["image"] ?>" alt= "<?= $course["alt"]?>">
+      <h3><?=$course["title"]?></h3>
+      <p><?=$course["description"]?> </p>
+      <span><?= $course["category"]["Level"]?> . <?= $course["category"] ["Length"] ?> </span>
+      <a href="<?= $course ["link"]?>" target="_blank">Start learning</a>
+    </article>
+  <?php endforeach; ?>
+  </div>
+</section>
+
+
+<!-- Course at glance Section -->
+<section id = "glance">
+  <h2>Course at a Glance </h2>
+  <ul>
+    <?php foreach ($courseSummaries as $summary): ?>
+      <li><?= $summary ?></li>
+      <?php endforeach; ?>
+  </ul>
+        <p><strong>Total study time: <?= formatDuration($totalWeeks)?></strong></p>
+</section>
 
 
 <!-- Tutorial Section -->
@@ -105,6 +90,7 @@
       </div>
     </section>
 
+
 <!-- Media Sections -->
     <section id="media">
       <h2>Video and Audio lesson</h2>
@@ -132,14 +118,9 @@
   <aside>
     <h2>Announcements</h2>
     <ul>
-      <li>New Python course coming next week!</li>
-      <li>Exam tips session on Friday.</li>
+      <?php foreach ($announcements as $notes): ?>
+        <li><?=$notes ?></li>
+        <?php endforeach; ?>
     </ul>
   </aside>
 </div>
-  <footer>
-    <p>&copy; 2026 Gurung Academy. All right reserved.</p>
-  </footer>
-
-</body>
-</html>

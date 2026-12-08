@@ -28,7 +28,7 @@ header{
 
 /*making logo small*/
 header img{
-	width: 60px;
+	width: 150px;
 }
 
 /*navbar */
@@ -65,6 +65,7 @@ section{
 .card{
 	flex:1;
 	min-width: 220px;
+	max-width: 320px;
 	background-color: white ;
 	border-radius: 10px;
 	padding: 15px;
@@ -80,7 +81,7 @@ section{
 }
 
 /*Start learning link making similar to button */
-.card a{
+.card a,.resource a{
 	display:inline-block;
 	background-color: #1e3a8a;
 	color: white;
@@ -89,7 +90,7 @@ section{
 	text-decoration: none;
 }
 
-.card a:hover{
+.card a, .resource a:hover{
 	background-color: #3b82f6;
 }
 
@@ -169,7 +170,22 @@ aside{
 		padding:15px;
 	}
 }
- 
+ .card span{
+	display: block;
+	font-size: 14px;
+	color: #1e3a8a;
+	font-weight: bold;
+	margin-bottom: 10px;
+}
+
+footer {
+	text-align: center;         
+	background-color: #1e3a8a;   
+	color: white;
+	padding: 20px;               
+	margin-top: 30px;            
+}
+
 
 
 
